@@ -4,111 +4,148 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Review Management System</title>
-  <meta name="description" content="A simple college mini-project to submit reviews, rate a service and see average ratings. Built with HTML, CSS, JavaScript and Java.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='0.9em' font-size='90'%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="site-header">
-    <nav class="navbar container">
-      <a class="brand" href="#home">
-        <span class="brand-icon" aria-hidden="true">★</span>
-        <span class="brand-text">Review Management System</span>
-      </a>
-      <ul class="nav-links">
-        <li><a class="nav-link active" href="#home">Home</a></li>
-        <li><a class="nav-link" href="#write-review">Write a Review</a></li>
-        <li><a class="nav-link" href="#reviews">Reviews</a></li>
-      </ul>
-    </nav>
+  <header>
+    <div class="header-inner">
+      <div class="logo">Review Management System</div>
+      <nav>
+        <button class="nav-btn active" data-page="home" onclick="showPage('home')">Home</button>
+        <button class="nav-btn" data-page="add" onclick="showPage('add')">Add Review</button>
+        <button class="nav-btn" data-page="view" onclick="showPage('view')">View Reviews</button>
+        <button class="nav-btn" data-page="admin" onclick="showPage('admin')">Admin</button>
+      </nav>
+    </div>
   </header>
 
-  <section id="home" class="hero">
-    <div class="container">
-      <p class="hero-eyebrow">HTML &bull; CSS &bull; JavaScript &bull; Java &mdash; College Mini-Project</p>
-      <h1>Review Management System</h1>
-      <p class="hero-welcome">
-        Welcome! This simple application lets you share feedback about our service.
-        Rate your experience from 1 to 5 stars, write a short review, and see what
-        other users are saying &mdash; all saved right in your browser.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-amber" href="#write-review">★ Write a Review</a>
-        <a class="btn btn-ghost" href="#reviews">View All Reviews ↓</a>
-      </div>
+  <main class="container">
 
-      <div class="stats-row" aria-live="polite">
-        <div class="stat-card">
-          <span class="stat-number" id="totalCount">0</span>
-          <span class="stat-label">Total Reviews</span>
-        </div>
-        <div class="stat-card">
-          <span class="stat-number" id="avgRating">0.0</span>
-          <span class="stat-stars" id="avgStars" aria-hidden="true"></span>
-          <span class="stat-label">Average Rating</span>
+    <section id="page-home" class="page active">
+      <div class="hero">
+        <h2>Review Management System</h2>
+        <p>A simple system where customers submit reviews with a star rating,
+           and the admin can view, manage and analyse all reviews.</p>
+        <div class="hero-btns">
+          <button class="btn btn-primary" onclick="showPage('add')">Add Review</button>
+          <button class="btn btn-outline" onclick="showPage('view')">View Reviews</button>
         </div>
       </div>
-    </div>
-  </section>
 
-  <main class="container layout">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num" id="homeTotal">0</div>
+          <div class="label">Total Reviews</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="homeAvg">0.0</div>
+          <div class="label">Average Rating</div>
+        </div>
+      </div>
 
-    <section id="write-review" class="form-panel">
-      <div class="card form-card">
-        <h2>Share Your Feedback</h2>
-        <p class="sub">Tell us about your experience with our service.</p>
+      <h3 class="section-title">Latest Reviews</h3>
+      <div class="reviews-grid" id="homeReviews"></div>
+    </section>
 
-        <form id="reviewForm">
-          <label for="userName">User Name</label>
-          <input type="text" id="userName" name="userName" maxlength="40"
-                 placeholder="Enter your full name" required>
+    <section id="page-add" class="page">
+      <div class="form-card">
+        <h3>Add a New Review</h3>
+        <p class="muted">All fields marked with * are required.</p>
 
-          <label for="userEmail">Email ID</label>
-          <input type="email" id="userEmail" name="userEmail" maxlength="60"
-                 placeholder="e.g. name@example.com" required>
+        <div class="success-box" id="successBox">Your review has been submitted successfully.</div>
 
-          <fieldset class="rating-field">
-            <legend>Rating</legend>
-            <div class="star-input" id="starInput">
-              <button type="button" class="star-btn" data-value="1" aria-label="Rate 1 star">★</button>
-              <button type="button" class="star-btn" data-value="2" aria-label="Rate 2 stars">★</button>
-              <button type="button" class="star-btn" data-value="3" aria-label="Rate 3 stars">★</button>
-              <button type="button" class="star-btn" data-value="4" aria-label="Rate 4 stars">★</button>
-              <button type="button" class="star-btn" data-value="5" aria-label="Rate 5 stars">★</button>
+        <form id="reviewForm" novalidate>
+
+          <div class="form-group">
+            <label for="custName">Customer Name *</label>
+            <input type="text" id="custName" placeholder="Enter your name">
+            <div class="error-msg" id="errName">Please enter your name (minimum 2 characters).</div>
+          </div>
+
+          <div class="form-group">
+            <label for="custEmail">Email Address *</label>
+            <input type="email" id="custEmail" placeholder="example@gmail.com">
+            <div class="error-msg" id="errEmail">Please enter a valid email address.</div>
+          </div>
+
+          <div class="form-group">
+            <label for="productName">Product / Service Name *</label>
+            <input type="text" id="productName" placeholder="Enter product or service name">
+            <div class="error-msg" id="errProduct">Please enter the product or service name.</div>
+          </div>
+
+          <div class="form-group">
+            <label>Star Rating (1 to 5) *</label>
+            <div class="star-picker" id="starPicker">
+              <button type="button" class="star-btn" data-val="1">&#9733;</button>
+              <button type="button" class="star-btn" data-val="2">&#9733;</button>
+              <button type="button" class="star-btn" data-val="3">&#9733;</button>
+              <button type="button" class="star-btn" data-val="4">&#9733;</button>
+              <button type="button" class="star-btn" data-val="5">&#9733;</button>
+              <span class="rating-label" id="ratingLabel">Select a rating</span>
             </div>
-            <span class="rating-hint" id="ratingHint">Tap a star to rate</span>
-            <p class="field-error" id="ratingError" hidden>Please select a star rating before submitting.</p>
-          </fieldset>
+            <div class="error-msg" id="errRating">Please select a star rating.</div>
+          </div>
 
-          <label for="userReview">Review / Feedback</label>
-          <textarea id="userReview" name="userReview" rows="5" maxlength="500"
-                    placeholder="What did you like? What could be improved?" required></textarea>
-          <p class="hint">Maximum 500 characters.</p>
+          <div class="form-group">
+            <label for="reviewDesc">Review Description *</label>
+            <textarea id="reviewDesc" rows="4" placeholder="Write your review (minimum 10 characters)"></textarea>
+            <div class="error-msg" id="errDesc">Please write at least 10 characters.</div>
+          </div>
 
           <button type="submit" class="btn btn-primary btn-block">Submit Review</button>
-
-          <div class="success-msg" id="successMsg" role="status" hidden></div>
         </form>
       </div>
     </section>
 
-    <section id="reviews" class="reviews-panel">
-      <div class="reviews-head">
-        <h2>All Reviews <span class="count-badge" id="reviewCountBadge">0</span></h2>
-        <p class="sub">Fresh feedback from our users &mdash; newest first.</p>
+    <section id="page-view" class="page">
+      <div class="section-head">
+        <h3>All Reviews</h3>
+        <button class="btn btn-primary" onclick="showPage('add')">Add New Review</button>
       </div>
-      <div class="review-list" id="reviewList"></div>
+      <div class="reviews-grid" id="allReviews"></div>
     </section>
+
+    <section id="page-admin" class="page">
+      <h3 class="section-title">Admin Dashboard</h3>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="num" id="adminTotal">0</div>
+          <div class="label">Total Reviews</div>
+        </div>
+        <div class="stat-card">
+          <div class="num" id="adminAvg">0.0</div>
+          <div class="label">Average Rating</div>
+        </div>
+      </div>
+
+      <h3 class="section-title">Manage Reviews</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Customer</th>
+              <th>Product</th>
+              <th>Rating</th>
+              <th>Comment</th>
+              <th>Date</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="adminTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
   </main>
 
-  <footer class="site-footer">
-    <div class="container">
-      <p><strong>Review Management System</strong> &mdash; a college mini-project built with HTML, CSS, JavaScript and Java.</p>
-      <p class="footer-small">No frameworks. No database. Just the basics, done well. ★</p>
-      <p class="footer-small">This website saves reviews in your browser's localStorage; the Java program uses its own ArrayList &mdash; two separate storages that never share data.</p>
-    </div>
+  <footer>
+    Review Management System | Mini Project | HTML + CSS + JavaScript
   </footer>
+
+  <div class="toast" id="toast"></div>
 
   <script src="script.js"></script>
 </body>
